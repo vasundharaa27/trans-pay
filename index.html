@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>GPay – Frontend Demo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <main id="home" class="screen active">
+    <header class="top">
+      <div class="profile"><div class="avatar">A</div><div><div class="hello">Hey Aarav</div><div class="upi">UPI ID · aarav.sharma@okicici</div></div></div>
+      <button class="iconbtn" onclick="showSearch()" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 11-14 0 7 7 0 0114 0M15 15l6 6"/></svg></button>
+    </header>
+    <section class="banner"><div><h2>Instant loans<br>up to ₹8 lakhs</h2><p>Quick and simple application</p><button class="pill" onclick="toast('Loan offer demo opened')">Apply now ›</button></div><div class="coins">🪙👩🏻‍💼</div></section>
+    <div class="dots">● ● ● ●</div>
+    <section class="quick">
+      <button class="action" onclick="openFlow('Scan QR code')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 17v3h-3"/></svg></span>Scan any<br>QR code</button>
+      <button class="action" onclick="openFlow('Pay contacts')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7zM3 20c0-7 12-7 12 0M16 5a3 3 0 010 6M17 15c3 0 4 2 4 5"/></svg></span>Pay<br>contacts</button>
+      <button class="action" onclick="openFlow('Pay phone number')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg></span>Pay phone<br>number</button>
+      <button class="action" onclick="openFlow('Bank transfer')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5zM6 10v7M12 10v7M18 10v7M3 20h18"/></svg></span>Bank<br>transfer</button>
+      <button class="action" onclick="openFlow('Pay UPI ID or number')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 12a4 4 0 11-8 0 4 4 0 018 0v2c0 3 5 3 5-2a9 9 0 10-4 7.5"/></svg></span>Pay UPI ID<br>or number</button>
+      <button class="action" onclick="openFlow('Self transfer')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></span>Self<br>transfer</button>
+      <button class="action" onclick="go('bills')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></span>Pay<br>bills</button>
+      <button class="action" onclick="go('bills')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg></span>Mobile<br>recharge</button>
+    </section>
+    <section class="section"><div class="sectionhead"><span>People</span><button class="link" onclick="openFlow('All contacts')">View more ›</button></div>
+      <div class="people">
+        <button class="person" onclick="payPerson('Priya')"><span class="face">P</span>Priya</button>
+        <button class="person" onclick="payPerson('Karthik')"><span class="face" style="background:#fff0c8">K</span>Karthik</button>
+        <button class="person" onclick="payPerson('Meena')"><span class="face" style="background:#dce9ff">M</span>Meena</button>
+        <button class="person" onclick="payPerson('Rahul')"><span class="face" style="background:#dff4e7">R</span>Rahul</button>
+        <button class="person" onclick="openFlow('All contacts')"><span class="face" style="background:#f4e5ee">+</span>More</button>
+      </div>
+    </section>
+    <section class="section"><div class="sectionhead"><span>Businesses</span><button class="link" onclick="go('bills')">Explore ›</button></div><p class="muted">Pay bills, recharge and manage everyday payments.</p></section>
+  </main>
+
+  <main id="bills" class="screen">
+    <header class="subtop"><button class="back" onclick="go('home')" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Pay bills & recharge</h2><button class="iconbtn" style="margin-left:auto" onclick="toast('More options')">⋮</button></header>
+    <div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 11-14 0 7 7 0 0114 0M15 15l6 6"/></svg><input id="billSearch" placeholder="Search billers" oninput="filterBills(this.value)"></div>
+    <section class="billpreview">
+      <div class="billrow"><div class="billavatar">D</div><div class="billinfo"><div class="billname">DNH Power6644</div><div class="billtype">Electricity</div><div class="billdue due">Bill past due date</div></div><button class="amount" onclick="openBill('Electricity','DNH Power6644')">₹102</button></div>
+      <div class="billrow"><div class="billavatar" style="background:#f4e9e2">JD</div><div class="billinfo"><div class="billname">John Doe</div><div class="billtype">Newspaper</div><div class="billdue">Payment due in 19 days</div></div></div>
+      <button class="outline" onclick="toast('Showing all saved billers')">View all</button>
+    </section>
+    <p id="noBills" class="muted" hidden>No billers match your search.</p><section class="categories"><h3>Payment categories</h3><div class="categorygrid" id="categoryGrid">
+      <button class="cat" data-name="Mobile recharge" onclick="openBill('Mobile recharge')"><span class="new">New</span><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg></span>Mobile<br>recharge</button>
+      <button class="cat" data-name="Electricity" onclick="openBill('Electricity')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>Electricity</button>
+      <button class="cat" data-name="DTH Cable TV" onclick="openBill('DTH / Cable TV')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM8 3l4 5 4-5"/></svg></span>DTH /<br>Cable TV</button>
+      <button class="cat" data-name="FASTag recharge" onclick="openBill('FASTag recharge')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17v-5l2-6h12l2 6v5zM4 12h16M7 17v3M17 17v3"/></svg></span>FASTag<br>recharge</button>
+      <button class="cat" data-name="Google Play Store" onclick="openBill('Google Play Store')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>Google Play<br>Store</button>
+      <button class="cat" data-name="Credit card bill" onclick="openBill('Credit card bill')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 10h18"/></svg></span>Credit card<br>bill</button>
+      <button class="cat" data-name="Insurance" onclick="openBill('Insurance')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg></span>Insurance</button>
+      <button class="cat" data-name="Broadband landline" onclick="openBill('Broadband / landline')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14h16v6H4zM8 17h1M12 14V9M8 7q4-4 8 0"/></svg></span>Broadband /<br>landline</button>
+      <button class="cat" data-name="Postpaid mobile" onclick="openBill('Postpaid mobile')"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7zM11 18h2"/></svg></span>Postpaid<br>mobile</button>
+    </div><button class="outline" onclick="toast('All payment categories are shown')">View all</button></section>
+  </main>
+
+  <main id="flow" class="screen">
+    <header class="subtop"><button class="back" onclick="back()" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="flowTitle">Payment</h2></header>
+    <div class="formwrap" id="flowForm"></div>
+  </main>
+
+  <main id="confirm" class="screen">
+    <header class="subtop"><button class="back" onclick="back()" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Review payment</h2></header>
+    <div class="cardbox"><div class="center"><div class="muted">You are paying</div><h2 id="reviewName">Recipient</h2><div class="muted" id="reviewDetail"></div></div>
+      <label style="display:block;margin-top:25px;font-size:12px;color:#777">Amount</label><input class="field" id="reviewAmount" type="number" min="1" placeholder="Enter amount (₹)">
+      <button class="primary" onclick="completePayment()">Continue</button><p class="hint">Demo only: no bank account is connected and no real payment will be made.</p>
+    </div>
+  </main>
+
+  <main id="success" class="screen">
+    <div class="cardbox center" style="margin-top:60px"><div class="success">✓</div><h2>Demo payment successful</h2><p class="muted">Your sample transaction has been completed in this frontend demo.</p><h2 id="paidAmount">₹0</h2><p id="paidTo" class="muted"></p><button class="primary" onclick="go('home')">Back to home</button><button class="outline" onclick="go('history')">View transaction history</button></div>
+  </main>
+
+  <main id="history" class="screen">
+    <header class="subtop"><button class="back" onclick="go('home')" aria-label="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Transaction history</h2></header>
+    <div id="historyList"><div class="listitem"><span>No transactions yet</span><span>—</span></div></div>
+  </main>
+
+  <main id="more" class="screen">
+    <header class="subtop"><h2>More</h2></header>
+    <button class="listitem" style="width:100%;background:white;border:0" onclick="go('history')">Transaction history <span>›</span></button>
+    <button class="listitem" style="width:100%;background:white;border:0" onclick="toast('Profile settings demo')">Settings & profile <span>›</span></button>
+    <button class="listitem" style="width:100%;background:white;border:0" onclick="toast('Help centre demo')">Help & support <span>›</span></button>
+  </main>
+
+  <nav class="bottom" aria-label="Main"><div class="brand">GPay <small>demo</small></div>
+    <button class="navbtn active" data-screen="home" onclick="go('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button>
+    <button class="navbtn" data-screen="flow" onclick="openFlow('Pay anyone')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>Pay</button>
+    <button class="navbtn" data-screen="bills" onclick="go('bills')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Bills & Recharges</button>
+    <button class="navbtn desk" data-screen="history" onclick="go('history')" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M21 12a9 9 0 11-18 0 9 9 0 0118 0"/></svg>History</button>
+    <button class="navbtn" data-screen="more" onclick="go('more')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.1M12 12h.1M19 12h.1"/></svg>More</button>
+  </nav>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
